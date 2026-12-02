@@ -61,3 +61,4 @@
 - 2026-12-02 · AWS console has no region menu on Console Home; Singapore was "unavailable" · fix: Free plan accounts are pinned to one region (Sydney); stayed there.
 - 2026-12-02 · A Docker Hub token was typed on the command line in chat by mistake · fix: token revoked and replaced; secrets are now set only via `gh secret set` prompts / stdin.
 - 2026-12-02 · newman `--global-var` didn't override the collection's URLs (globals have lower precedence than collection variables) · fix: use `--env-var` to point the collection at the VM.
+- 2026-12-02 · CI: `npm ci` in `test (user-service)` hung for 10+ min on PR #8 (same lockfile installed in ~20 s in every earlier run; network stall on the runner) · fix: cancelled the run; added `timeout-minutes` to every job (test 10, e2e 20, build-push 15, deploy 10) and 5 min on `npm ci`, so a hang fails fast and can be re-run instead of blocking for GitHub's 6 h default.
