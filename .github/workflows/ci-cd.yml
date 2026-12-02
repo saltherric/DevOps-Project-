@@ -38,7 +38,8 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: services/${{ matrix.service }}/package-lock.json
-      - run: npm ci --no-audit --no-fund
+      - name: Install dependencies (a stalled download retries after 60 s instead of hanging)
+        run: npm ci --no-audit --no-fund --fetch-timeout=60000 --fetch-retries=5
         timeout-minutes: 5
       - name: Validate Prisma schema
         run: npx prisma validate
