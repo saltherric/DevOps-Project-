@@ -1,11 +1,11 @@
 # Progress
-## Phase 0 — Repo skeleton      [ ]
+## Phase 0 — Repo skeleton      [x]
 - [x] Environment check (see below)
 - [x] Branch `chore/repo-setup`, folder tree, README, .env.example, per-service .dockerignore
 - [x] `.gitignore` / `.gitattributes` / `.githooks/commit-msg` from kit; `core.hooksPath=.githooks`
 - [x] `docker run --rm hello-world` ✅ · `gh auth status` ✅ (Haysansan)
 - [x] Git identity set by Haysan (Haysansan <haysan.eang@gmail.com>)
-- [x] PR opened: #1 (merge blocked by ruleset, see Blockers)
+- [x] PR #1 opened and merged (after saltherric removed the placeholder required checks)
 ## Phase 1 — Services alone     [x] user [x] task [x] notification
 - [x] user-service: Prisma schema + init migration, all endpoints, JWT, metrics, logs; `npm test` 19/19; curl flow OK (PR #2 merged)
 - [x] task-service: all endpoints incl. due-soon, membership check, assign→notify with rollback, 503 + error log; `npm test` 19/19; curl OK with user-service up/down (PR #3 merged)
@@ -29,7 +29,20 @@
 - [x] PR #8 merged → run 46864849035 8/8 green; VM runs 11 containers (1.0 GiB RAM used + swap); Grafana public (anonymous), 9090/3100 blocked; `HOST=54.206.138.159 scripts/demo.sh` passes; Loki on VM has logs from all 3 services and the demo-503 `dependency failed` trace
 ## Phase 7 — Demo + docs        [ ]
 - [x] `scripts/demo.sh` (curl, local or `HOST=<vm>`), rehearsed on both
-- [ ] README final pass, `docs/architecture.md` + PNG, `docs/REPORT.md`, screenshots
+- [x] Demo rehearsed by Haysan on the VM with `PAUSE=1` (all 10 steps OK, 503 + recovery); screenshots taken
+- [x] README final pass, `docs/architecture.md` + `architecture.mmd` + `architecture.png`, `docs/REPORT.md` (~2,500 words + cheat sheet)
+- [ ] Haysan pastes screenshots into REPORT.md placeholders
+## Definition of Done
+- [x] 3 services, each with its own Postgres
+- [x] All spec endpoints work and are tested (51 unit tests, 55 Postman assertions)
+- [x] All 3 inter-service calls work (assign → notification, reminders → task + user)
+- [x] `docker compose up` works from a fresh clone (no .env)
+- [x] CI tests PRs and pushes 3 images on merge (`latest` + SHA)
+- [x] Deployed on VM with public URL (http://54.206.138.159:3001/health)
+- [x] Grafana shows availability, rate, latency, CPU, memory
+- [x] Loki has logs from all services; 503 error trace rehearsed (locally and on the VM)
+- [x] Postman collection in repo
+- [x] Report links ready (only screenshot placeholders remain)
 ## Environment check (2026-12-02)
 - ⚠️ node v26.14.0 locally — Haysan approved keeping it; Docker images and CI pin Node 20 · ✅ npm 11.21.3
 - ✅ git 2.56.1 · ✅ gh 2.106.0, logged in as Haysansan (repo, workflow scopes)
