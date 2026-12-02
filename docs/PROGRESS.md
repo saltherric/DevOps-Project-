@@ -48,7 +48,7 @@
 - ✅ git 2.56.1 · ✅ gh 2.106.0, logged in as Haysansan (repo, workflow scopes)
 - ✅ docker 29.9.2 · ✅ compose v5.6.1 · ✅ docker info
 - ✅ git identity Haysansan / haysan.eang@gmail.com (fixed by Haysan; was a placeholder)
-- ✅ remote → saltherric/DevOps-Project- · ✅ viewerPermission WRITE
+- ✅ remote → saltherric/DevOps-TeamTaskBoard · ✅ viewerPermission WRITE
 ## Existing repo state
 - `origin/main` has one commit (`initial commit` by teammate Visal KONG) containing an empty `text.txt`.
 - Empty `text.txt` removed (Haysan approved).
@@ -59,4 +59,4 @@
 ## Blockers / needs Haysan
 - (resolved) `main` ruleset required checks `build`/`test`/`lint`; saltherric removed them. Re-add real ones after PR #6: `test (user-service)`, `test (task-service)`, `test (notification-service)`, `e2e (compose + newman)`.
 ## Links
-- Repo: https://github.com/saltherric/DevOps-Project- | Docker Hub: https://hub.docker.com/u/iamsansan | VM: http://54.206.138.159:3001/health | Grafana: http://54.206.138.159:3000
+- Repo: https://github.com/saltherric/DevOps-TeamTaskBoard | Docker Hub: https://hub.docker.com/u/iamsansan | VM: http://54.206.138.159:3001/health | Grafana: http://54.206.138.159:3000

@@ -1,6 +1,6 @@
 # Team Task Board — DevOps Project Report
 
-**Repository:** https://github.com/saltherric/DevOps-Project- · **Live API:** http://54.206.138.159:3001/health ·
+**Repository:** https://github.com/saltherric/DevOps-TeamTaskBoard · **Live API:** http://54.206.138.159:3001/health ·
 **Grafana:** http://54.206.138.159:3000 · **Images:** https://hub.docker.com/u/iamsansan
 
 ## 1. Problem and users
@@ -233,8 +233,8 @@ container, error logs per minute, and a log panel filtered by `requestId`, `serv
 
 | What | Link |
 |---|---|
-| Repository | https://github.com/saltherric/DevOps-Project- |
-| CI/CD runs | https://github.com/saltherric/DevOps-Project-/actions |
+| Repository | https://github.com/saltherric/DevOps-TeamTaskBoard |
+| CI/CD runs | https://github.com/saltherric/DevOps-TeamTaskBoard/actions |
 | Docker Hub | https://hub.docker.com/r/iamsansan/user-service · https://hub.docker.com/r/iamsansan/task-service · https://hub.docker.com/r/iamsansan/notification-service |
 | Deployed services | http://54.206.138.159:3001/health · http://54.206.138.159:3002/health · http://54.206.138.159:3003/health |
 | Grafana (read-only) | http://54.206.138.159:3000 |
@@ -279,4 +279,4 @@ container, error logs per minute, and a log panel filtered by `requestId`, `serv
 8 pipeline jobs · t3.small, 2 GB RAM + 2 GB swap · ~241 ms average latency from Cambodia · ~$25/month on $100 credit.
 
 **URLs:** API http://54.206.138.159:3001/health · Grafana http://54.206.138.159:3000 ·
-Repo https://github.com/saltherric/DevOps-Project- · Docker Hub https://hub.docker.com/u/iamsansan
+Repo https://github.com/saltherric/DevOps-TeamTaskBoard · Docker Hub https://hub.docker.com/u/iamsansan

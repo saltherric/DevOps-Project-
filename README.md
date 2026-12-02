@@ -36,7 +36,7 @@ docs/                     architecture, report, decisions log, progress
 Needs Docker Desktop (Engine running). No `.env` is required for local use: Compose has dev defaults.
 
 ```bash
-git clone https://github.com/saltherric/DevOps-Project-.git && cd DevOps-Project-
+git clone https://github.com/saltherric/DevOps-TeamTaskBoard.git && cd DevOps-TeamTaskBoard
 docker compose up --build -d        # 3 services + 3 Postgres, migrations run on start
 docker compose ps                   # wait until all 6 are "healthy"
 npx newman run postman/team-task-board.postman_collection.json   # full demo flow, 55 assertions
@@ -119,8 +119,8 @@ Secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `VM_HOST`, `VM_USER`, `SSH_KEY
 
 ## Links
 
-- Repo: https://github.com/saltherric/DevOps-Project-
+- Repo: https://github.com/saltherric/DevOps-TeamTaskBoard
 - Docker Hub: [iamsansan/user-service](https://hub.docker.com/r/iamsansan/user-service) · [iamsansan/task-service](https://hub.docker.com/r/iamsansan/task-service) · [iamsansan/notification-service](https://hub.docker.com/r/iamsansan/notification-service)
-- CI runs: https://github.com/saltherric/DevOps-Project-/actions
+- CI runs: https://github.com/saltherric/DevOps-TeamTaskBoard/actions
 - Deployed VM (AWS EC2, Sydney): http://54.206.138.159:3001/health · `:3002` · `:3003` (see `deploy/README.md`)
 - Grafana: http://54.206.138.159:3000 (anonymous read-only)
