@@ -112,11 +112,19 @@ jobs:
           script: |
             set -e
             cd ~/team-task-board
-            # Compose file from the exact commit being deployed (repo is public).
-            curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/deploy/docker-compose.prod.yml" -o docker-compose.yml
+            # Compose files + observability config from the exact commit being deployed (repo is public).
+            # .env on the VM sets COMPOSE_FILE=docker-compose.yml:docker-compose.monitoring.yml
+            SRC=$(mktemp -d)
+            curl -fsSL "https://codeload.github.com/${{ github.repository }}/tar.gz/${{ github.sha }}" | tar -xz -C "$SRC" --strip-components=1
+            cp "$SRC/deploy/docker-compose.prod.yml" docker-compose.yml
+            cp "$SRC/docker-compose.monitoring.yml" docker-compose.monitoring.yml
+            rm -rf observability && cp -r "$SRC/observability" observability
+            rm -rf "$SRC"
             export IMAGE_TAG=${{ github.sha }}
             docker compose config -q
-            docker compose pull
+            docker compose pull -q
             docker compose up -d --remove-orphans
+            # Bind-mounted config files were replaced: restart so the monitoring stack picks them up.
+            docker compose restart prometheus loki promtail grafana
             docker image prune -f
             docker compose ps
