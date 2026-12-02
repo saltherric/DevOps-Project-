@@ -23,11 +23,13 @@
 - [x] Docker + compose, swap, log rotation, prod compose + VM-generated .env
 - [x] Check: `curl http://54.206.138.159:3001/health` from laptop ✅; newman vs VM 55/55 ✅; 5432 closed ✅
 - [x] Deploy secrets set; PR #7 merge → run 46859897420: 8/8 green, VM runs images tagged a91d6a6 ✅
-## Phase 6 — Observability      [ ]
+## Phase 6 — Observability      [x]
 - [x] `docker-compose.monitoring.yml` (Prometheus, Loki, Promtail, Grafana, cAdvisor) + `observability/` configs + provisioned dashboard (16 panels)
 - [x] Local check: 3× newman load → req/s, p95, reminders, CPU, memory all have data; `user-service` stop → up=0, Loki `| json | requestId="grafana-demo-503"` shows task-service `dependency failed target=user-service` + 503
-- [ ] Deploy to VM via CI and check Grafana at http://54.206.138.159:3000
+- [x] PR #8 merged → run 46864849035 8/8 green; VM runs 11 containers (1.0 GiB RAM used + swap); Grafana public (anonymous), 9090/3100 blocked; `HOST=54.206.138.159 scripts/demo.sh` passes; Loki on VM has logs from all 3 services and the demo-503 `dependency failed` trace
 ## Phase 7 — Demo + docs        [ ]
+- [x] `scripts/demo.sh` (curl, local or `HOST=<vm>`), rehearsed on both
+- [ ] README final pass, `docs/architecture.md` + PNG, `docs/REPORT.md`, screenshots
 ## Environment check (2026-12-02)
 - ⚠️ node v26.14.0 locally — Haysan approved keeping it; Docker images and CI pin Node 20 · ✅ npm 11.21.3
 - ✅ git 2.56.1 · ✅ gh 2.106.0, logged in as Haysansan (repo, workflow scopes)
